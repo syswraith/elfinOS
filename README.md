@@ -1,43 +1,21 @@
 # elfinOS &nbsp; [![bluebuild build badge](https://github.com/syswraith/elfinos/actions/workflows/build.yml/badge.svg)](https://github.com/syswraith/elfinos/actions/workflows/build.yml)
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
+A minimal, atomic Fedora-based Sway desktop image built with [BlueBuild](https://blue-build.org/) on top of `fedora-base-nvidia-open`, tailored for modern NVIDIA GPUs (RTX 40-series) and managed alongside [syswraith/dots](https://github.com/syswraith/dots).
 
-After setup, it is recommended you update this README to describe your custom image.
+## Features
+
+- **Base Image:** `ghcr.io/blue-build/base-images/fedora-base-nvidia-open:latest` (no pre-installed desktop environment bloat, includes proprietary NVIDIA open kernel modules, CUDA userspace libraries, PipeWire, and multimedia codecs).
+- **Window Manager & Wayland Stack:** `sway`, `waybar`, `fuzzel`, `mako`, `wlogout`, `swaylock`, `swayidle`, `swaybg`, `grim`, `slurp`, and `wl-clipboard`.
+- **Login Manager:** `greetd` + `tuigreet` configured to launch `sway --unsupported-gpu`.
+- **Dotfile Workflow:** Ships with `git` and GNU `stow` ready to symlink user configurations post-install.
 
 ## Installation
 
 > [!WARNING]  
 > [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
 
-To rebase an existing atomic Fedora installation to the latest build:
+To switch an existing atomic Fedora (`bootc`) installation to the latest build:
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  bootc switch ghcr.io/syswraith/elfinos:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/syswraith/elfinos:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
-
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
-
-## ISO
-
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/how-to/generate-iso/#_top). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
-
-## Verification
-
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
-
-```bash
-cosign verify --key cosign.pub ghcr.io/syswraith/elfinos
-```
+1. Switch to the unsigned image first to install the proper signing keys and container policies:
+   ```bash
+   sudo bootc switch ghcr.io/syswraith/elfinos:latest
