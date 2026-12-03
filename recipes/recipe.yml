@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
-name: elfinOS
+name: elfinos
 # description will be included in the image's metadata
 description: This is my personal OS image.
 
@@ -18,13 +18,9 @@ modules:
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
       packages:
         - micro
-        - starship
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
