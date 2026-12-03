@@ -3,7 +3,7 @@
 name: elfinos
 description: Minimal atomic Sway OS with proprietary NVIDIA drivers.
 
-base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
+base-image: ghcr.io/wayblueorg/sway-nvidia-open
 image-version: latest
 
 modules:
