@@ -1,9 +1,8 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: elfinos
-description: Minimal atomic Sway OS with proprietary NVIDIA drivers.
+description: Minimal atomic GNOME OS with proprietary NVIDIA drivers.
 
-base-image: ghcr.io/wayblueorg/sway-nvidia-open
+base-image: ghcr.io/ublue-os/silverblue-nvidia
 image-version: latest
 
 modules:
@@ -13,49 +12,16 @@ modules:
         destination: /
 
   - type: dnf
-    repos:
-      copr:
-        - errornointernet/packages # provides wallust
     install:
       packages:
-        # Sway & Wayland core
-        - sway
-        - swaybg
-        - swayidle
-        - swaylock
-        - waybar
-        - fuzzel
-        - mako
-        - wlogout
-        - greetd
-        - tuigreet
-
-        # Portals, auth & hardware control
-        - xdg-desktop-portal
-        - xdg-desktop-portal-wlr
-        - xdg-desktop-portal-gtk
-        - polkit
-        - gnome-keyring
-        - brightnessctl
-        - grim
-        - slurp
-        - wl-clipboard
-
-        # Terminal, fonts, theming & scripts
+        # Terminal, fonts, clipboard
         - alacritty
         - jetbrains-mono-fonts-all
-        - wallust
-        - python3
-        - libnotify
+        - wl-clipboard
 
         # Core CLI & dotfiles management
         - git
         - stow
-
-  - type: systemd
-    system:
-      enabled:
-        - greetd.service
 
   - type: default-flatpaks
     configurations:
@@ -63,7 +29,6 @@ modules:
         scope: system
         install:
           - org.mozilla.firefox
-          - org.gnome.Loupe
       - scope: user
 
   - type: signing
